@@ -1,0 +1,219 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Malayalam course &middot; native-speaker review</title>
+<style>
+:root{
+  --ink:#141210; --soft:#5d5349; --line:#ddd5c8; --paper:#fffdf9;
+  --teal:#14414f; --cream:#f4ead8; --red:#9a2b1f; --amber:#8a6d16; --green:#1f6b45;
+}
+*{box-sizing:border-box}
+body{
+  margin:0; padding:0 0 90px; background:var(--paper); color:var(--ink);
+  font-family:'Nirmala UI','Noto Sans Malayalam','Noto Sans Devanagari',system-ui,sans-serif;
+  font-size:17px; line-height:1.55;
+}
+.wrap{max-width:860px; margin:0 auto; padding:0 16px}
+header.top{
+  background:var(--teal); color:#fff; padding:18px 0 15px; margin-bottom:18px;
+}
+header.top .wrap{display:flex; flex-wrap:wrap; gap:10px; align-items:baseline; justify-content:space-between}
+header.top h1{margin:0; font-size:22px; font-weight:650}
+header.top .sub{color:#cfe3e8; font-size:14.5px}
+a{color:var(--teal)}
+.bar{
+  position:sticky; top:0; z-index:9; background:var(--cream); border-bottom:1px solid var(--line);
+  padding:9px 0; font-size:14.5px; margin-bottom:16px;
+}
+.bar .wrap{display:flex; flex-wrap:wrap; gap:12px; align-items:center; justify-content:space-between}
+.bar b{font-variant-numeric:tabular-nums}
+.btn{
+  font:inherit; font-size:14.5px; padding:8px 14px; border:1px solid var(--teal);
+  background:var(--teal); color:#fff; border-radius:9px; cursor:pointer;
+}
+.btn.ghost{background:#fff; color:var(--teal)}
+.btn:active{transform:translateY(1px)}
+section.sec{margin:26px 0 10px}
+section.sec h2{
+  font-size:18px; margin:0 0 4px; color:var(--teal);
+  border-bottom:2px solid var(--cream); padding-bottom:5px;
+}
+section.sec .why{font-size:14.5px; color:var(--soft); margin:0 0 12px}
+.item{
+  border:1px solid var(--line); border-left:4px solid var(--line); border-radius:11px;
+  padding:12px 13px; margin:0 0 11px; background:#fff;
+}
+.item.mk-ok{border-left-color:var(--green)}
+.item.mk-bad{border-left-color:var(--red); background:#fffaf9}
+.item.mk-unsure{border-left-color:var(--amber); background:#fffdf5}
+.item .lbl{font-size:12.5px; letter-spacing:.03em; text-transform:uppercase; color:var(--soft)}
+.ml{font-size:27px; line-height:1.45; margin:3px 0 2px}
+.dev{font-size:19px; color:#2d2a26}
+.ro{font-size:14px; color:var(--soft); font-style:italic}
+.hi{font-size:17px; margin-top:3px}
+.nt{font-size:14.5px; color:var(--soft); margin-top:5px}
+.nt b{color:var(--ink)}
+.blank{letter-spacing:.08em; color:var(--soft)}
+.warnbox{background:#fff6e8; border:1px solid #e8d4ae; border-radius:9px; padding:11px 12px; font-size:16px}
+.pair{margin:2px 0 7px}
+.pr{display:flex; gap:9px; align-items:flex-start; padding:7px 10px; border-radius:9px; margin-bottom:5px}
+.pr .mk{font-size:19px; line-height:1.5; flex:0 0 auto}
+.pr.bad{background:#fdf0ee; color:#7d2318}
+.pr.bad .ml{font-size:22px; text-decoration:line-through; text-decoration-color:#c9897f}
+.pr.good{background:#eef7f1; color:#174b31}
+.plab{font-size:12.5px; letter-spacing:.03em; text-transform:uppercase; opacity:.75}
+.noaud{font-size:13px; color:var(--soft); font-style:italic}
+.ctl{display:flex; flex-wrap:wrap; gap:7px; align-items:center; margin-top:10px;
+     border-top:1px dashed var(--line); padding-top:9px}
+.v{font:inherit; font-size:14px; padding:6px 13px; border-radius:20px; cursor:pointer;
+   border:1px solid var(--line); background:#fff; color:var(--soft)}
+.v[aria-pressed="true"][data-v="ok"]{background:var(--green); border-color:var(--green); color:#fff}
+.v[aria-pressed="true"][data-v="bad"]{background:var(--red); border-color:var(--red); color:#fff}
+.v[aria-pressed="true"][data-v="unsure"]{background:var(--amber); border-color:var(--amber); color:#fff}
+.play{font:inherit; font-size:14px; padding:6px 12px; border-radius:20px; cursor:pointer;
+      border:1px solid var(--teal); background:#fff; color:var(--teal)}
+.play.slow{border-style:dashed}
+.more{margin-top:9px; display:none}
+.item.open .more{display:block}
+.tags{display:flex; flex-wrap:wrap; gap:6px 12px; margin-bottom:8px}
+.tags label{font-size:14px; display:flex; gap:5px; align-items:flex-start; cursor:pointer; max-width:260px}
+.tags .mlh{color:var(--soft); font-size:13px}
+textarea{
+  width:100%; min-height:62px; font:inherit; font-size:15.5px; padding:8px 9px;
+  border:1px solid var(--line); border-radius:8px; resize:vertical; background:#fffdf9;
+}
+.foot{margin:34px 0 0; padding:16px; background:var(--cream); border-radius:12px}
+.foot h3{margin:0 0 8px; font-size:17px}
+.foot ol{margin:0; padding-left:20px}
+.out{width:100%; min-height:150px; font-family:ui-monospace,Consolas,monospace; font-size:12.5px; margin-top:9px}
+.nav{display:flex; justify-content:space-between; gap:10px; margin:26px 0 0; font-size:15px}
+.hide{display:none}
+@media (max-width:560px){ .ml{font-size:24px} body{font-size:16.5px} }
+@media print{
+  .bar,.btn,.play,.ctl .v,.foot,.nav,header.top{display:none !important}
+  .more{display:block !important}
+  .item{break-inside:avoid; border-left-width:1px}
+  textarea{min-height:48px}
+  body{padding:0}
+}
+
+table{border-collapse:collapse; width:100%; font-size:15.5px; margin:10px 0 0}
+th,td{text-align:left; padding:7px 9px; border-bottom:1px solid var(--line)}
+th{color:var(--soft); font-weight:600; font-size:13.5px; text-transform:uppercase; letter-spacing:.03em}
+td.n{font-variant-numeric:tabular-nums; color:var(--soft)}
+.card{border:1px solid var(--line); border-radius:12px; padding:14px 16px; margin:16px 0; background:#fff}
+.card h3{margin:0 0 7px; font-size:17px; color:var(--teal)}
+.tagl{margin:10px 0 0; padding-left:18px}
+.tagl li{margin-bottom:5px}
+.big{font-size:19px}
+</style></head><body>
+<header class="top"><div class="wrap">
+  <h1>Malayalam course &mdash; native-speaker review</h1>
+  <span class="sub">days 7&ndash;30 &middot; 1978 items</span>
+</div></header>
+<div class="wrap">
+
+<div class="card">
+<h3>What this is</h3>
+<p>This is a 30-day course that teaches spoken Malayalam to Hindi speakers. Days 1&ndash;6 were
+written earlier. <b>Days 7&ndash;30 were written by an AI model and no Malayalam speaker has read
+them yet.</b> Students will copy these sentences word for word and say them to people in Kerala.</p>
+<p class="big">Your job is to find what a Malayalam speaker would never say.</p>
+</div>
+
+<div class="card">
+<h3>How to review</h3>
+<ol>
+<li>Open a day. Each item shows the <b>Malayalam</b>, the <b>Devanagari</b> spelling a Hindi
+speaker reads, an easy <b>Roman</b> spelling, and the <b>Hindi meaning</b>.</li>
+<li>Press <b>&#9654; listen</b> to hear the recording the student hears. <i>The audio is
+deliberately slowed down</i> &mdash; judge the pronunciation, not the speed.</li>
+<li>Mark it <b>fine</b>, <b>wrong</b>, or <b>not sure</b>. Marking it wrong opens a box.</li>
+<li>Tick what is wrong with it, and <b>write the correct Malayalam</b> in the box. The correction
+matters more than the tick.</li>
+<li>At the end press <b>Save my notes for this day</b> and send the file back.</li>
+</ol>
+<p class="nt">You do not have to finish a day in one sitting, and you do not have to do the days in
+order. Your marks stay on the page in most browsers &mdash; but to be safe, save the file before
+you close it.</p>
+</div>
+
+<div class="card">
+<h3>What to look for</h3>
+<ul class="tagl">
+<li><b>Not natural spoken Malayalam</b> &mdash; correct on paper, but nobody talks like that.
+Bookish, literary, or translated-from-Hindi.</li>
+<li><b>Grammar</b> &mdash; wrong case, wrong tense, wrong verb ending, wrong agreement.</li>
+<li><b>Word choice</b> &mdash; a real word, but the wrong one here; or a Sanskrit/English word
+where a Malayalam one is normal.</li>
+<li><b>Politeness and register</b> &mdash; <i>this is the one that embarrasses a learner.</i>
+Too familiar for a stranger, too formal for a friend, or a form you would not use with an elder,
+a shopkeeper, or a child.</li>
+<li><b>Kerala usage</b> &mdash; not how it is actually said in Kerala, or only said in one
+district. Note it if a phrase is regional.</li>
+<li><b>Hindi meaning does not match</b> &mdash; the Malayalam is fine but the Hindi gloss says
+something else, so the student will use it in the wrong situation.</li>
+<li><b>Audio does not match the text</b> &mdash; the voice mispronounces the word, stresses it
+wrongly, or reads it as a different word. This is a machine voice, so this happens.</li>
+<li><b>A learner would misuse this</b> &mdash; the item is not wrong, but a beginner who
+memorises it will say it in the wrong place. Please flag these even when nothing is incorrect.
+They are the hardest thing to catch and the most useful thing you can give us.</li>
+</ul>
+</div>
+
+<div class="card">
+<h3>Where to start, if your time is short</h3>
+<p>Items are grouped by priority on every page.</p>
+<ol>
+<li><b>Priority 1 &mdash; the rule boxes and the right/wrong pairs.</b> Here the course tells the
+student &ldquo;this is wrong, say that instead&rdquo;. If any of those are backwards, every student
+learns a falsehood. Only 5 per day, and they carry the most damage. <b>Do these first.</b></li>
+<li><b>Priority 2 &mdash; sentences and expressions.</b> Whole utterances, memorised and said to
+real people.</li>
+<li><b>Priority 3 &mdash; vocabulary.</b></li>
+<li><b>Priority 4 &mdash; conversations and listening passages.</b></li>
+<li><b>Priority 5 &mdash; drills and pattern substitutions.</b> Devanagari only, no audio.</li>
+</ol>
+<p class="nt">Priority 1 for all 24 days is about 120 items. If you do nothing else, do that.</p>
+</div>
+
+<div class="card">
+<h3>Two things to know about the material</h3>
+<p><b>The Devanagari is meant to be read aloud, not to be a scholarly transliteration.</b> It spells
+what a Hindi speaker should say, so it softens sounds Malayalam writes hard &mdash;
+<span class="dev">पोगाम्</span> for &#3374;&#3403;&#3349;&#3390;&#3330;. Judge it by whether a Hindi speaker
+reading it aloud would be understood in Kerala.</p>
+<p><b>Drills and pattern substitutions have no audio and are written only in Devanagari.</b> You will
+need to read those aloud yourself to judge them.</p>
+</div>
+
+<h2 style="color:var(--teal);font-size:19px;margin-top:30px">The days</h2>
+<table>
+<tr><th>Day</th><th>Topic</th><th class="n">Items</th><th class="n">With audio</th></tr>
+<tr><td><a href="Review-Day-07.html"><b>7</b></a></td><td>ഇപ്പോൾ എത്ര മണി? — समय और दिन</td><td class="n">82</td><td class="n">56</td></tr>
+<tr><td><a href="Review-Day-08.html"><b>8</b></a></td><td>ഒരു ചായ തരാമോ? — खाना और चाय मँगाना</td><td class="n">83</td><td class="n">57</td></tr>
+<tr><td><a href="Review-Day-09.html"><b>9</b></a></td><td>ഇവിടെ നിർത്തൂ — बस, ऑटो और सफ़र</td><td class="n">83</td><td class="n">57</td></tr>
+<tr><td><a href="Review-Day-10.html"><b>10</b></a></td><td>ഞാൻ പോയി — जो हो चुका, वह बताइए</td><td class="n">82</td><td class="n">56</td></tr>
+<tr><td><a href="Review-Day-11.html"><b>11</b></a></td><td>നിങ്ങളുടെ വീട്ടിൽ ആരൊക്കെ ഉണ്ട്? — घर और परिवार</td><td class="n">82</td><td class="n">56</td></tr>
+<tr><td><a href="Review-Day-12.html"><b>12</b></a></td><td>എനിക്ക് സുഖമില്ല — तबीयत और मदद</td><td class="n">83</td><td class="n">57</td></tr>
+<tr><td><a href="Review-Day-13.html"><b>13</b></a></td><td>ഞാൻ നാളെ പോകും — जो होने वाला है</td><td class="n">82</td><td class="n">56</td></tr>
+<tr><td><a href="Review-Day-14.html"><b>14</b></a></td><td>എനിക്ക് ഇഷ്ടമാണ് — पसंद और नापसंद</td><td class="n">82</td><td class="n">56</td></tr>
+<tr><td><a href="Review-Day-15.html"><b>15</b></a></td><td>എനിക്ക് പറ്റുമോ? — हो सकता है, कर सकते हैं</td><td class="n">83</td><td class="n">57</td></tr>
+<tr><td><a href="Review-Day-16.html"><b>16</b></a></td><td>ഇത് വേറെ നിറം ഉണ്ടോ? — ख़रीदारी</td><td class="n">84</td><td class="n">58</td></tr>
+<tr><td><a href="Review-Day-17.html"><b>17</b></a></td><td>ഹലോ, ഞാൻ വിളിച്ചത്... — फ़ोन पर बात</td><td class="n">83</td><td class="n">57</td></tr>
+<tr><td><a href="Review-Day-18.html"><b>18</b></a></td><td>ഞാൻ ഇപ്പോൾ പോകുന്നു — जो अभी चल रहा है</td><td class="n">82</td><td class="n">56</td></tr>
+<tr><td><a href="Review-Day-19.html"><b>19</b></a></td><td>ഇത് വലിയ വീടാണ് — चीज़ों का हुलिया बताइए</td><td class="n">82</td><td class="n">56</td></tr>
+<tr><td><a href="Review-Day-20.html"><b>20</b></a></td><td>ഇത് അതിനേക്കാൾ നല്ലതാണ് — तुलना कीजिए</td><td class="n">82</td><td class="n">56</td></tr>
+<tr><td><a href="Review-Day-21.html"><b>21</b></a></td><td>നല്ല മഴയാണ് — मौसम और छोटी बातचीत</td><td class="n">82</td><td class="n">56</td></tr>
+<tr><td><a href="Review-Day-22.html"><b>22</b></a></td><td>വീട് വാടകയ്ക്ക് ഉണ്ടോ? — घर और कमरा</td><td class="n">84</td><td class="n">58</td></tr>
+<tr><td><a href="Review-Day-23.html"><b>23</b></a></td><td>ഞാൻ എന്ത് ജോലി ചെയ്യുന്നു — काम और पढ़ाई</td><td class="n">82</td><td class="n">56</td></tr>
+<tr><td><a href="Review-Day-24.html"><b>24</b></a></td><td>എനിക്ക് തോന്നുന്നു — राय और भावना</td><td class="n">82</td><td class="n">56</td></tr>
+<tr><td><a href="Review-Day-25.html"><b>25</b></a></td><td>ഇത് കേടായി — गड़बड़ और शिकायत</td><td class="n">82</td><td class="n">56</td></tr>
+<tr><td><a href="Review-Day-26.html"><b>26</b></a></td><td>നമുക്ക് പോകാം — चलिए, साथ चलते हैं</td><td class="n">82</td><td class="n">56</td></tr>
+<tr><td><a href="Review-Day-27.html"><b>27</b></a></td><td>കാരണം, പക്ഷേ, എങ്കിൽ — वाक्य जोड़िए</td><td class="n">82</td><td class="n">56</td></tr>
+<tr><td><a href="Review-Day-28.html"><b>28</b></a></td><td>ഒരു ഫോം പൂരിപ്പിക്കാമോ? — बैंक और सरकारी काम</td><td class="n">83</td><td class="n">57</td></tr>
+<tr><td><a href="Review-Day-29.html"><b>29</b></a></td><td>ഇവിടത്തെ രീതി — रीति-रिवाज और शिष्टाचार</td><td class="n">82</td><td class="n">56</td></tr>
+<tr><td><a href="Review-Day-30.html"><b>30</b></a></td><td>ഇനി നിങ്ങൾക്ക് പറ്റും — तीस दिन पूरे</td><td class="n">82</td><td class="n">56</td></tr>
+</table>
+<div class="nav" style="margin-top:28px"><span></span><span class="nt">Nothing here needs the internet. Open any day and start.</span></div>
+</div></body></html>
